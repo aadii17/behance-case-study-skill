@@ -25,6 +25,10 @@ A Claude skill that turns a project (live website, Framer project, Behance post 
 | `scripts/export_panels.py` | Panels to PNG, PDF and zip (plus cover) |
 | `scripts/contact_sheet.py` | 2×2 review sheets |
 
+## Your details
+
+The skill contains no personal data. Each time it runs it asks for the designer's own name, portfolio, email and social links for the thank-you panel, and the layout check fails if any template placeholder is left.
+
 ## Requirements
 
 Python 3 with `playwright` (Chromium), `pillow`, `numpy`, `img2pdf`, `qrcode` and `opencv-python`.

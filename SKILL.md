@@ -27,6 +27,7 @@ Ask only what the material can't tell you:
 - Theme: the deck follows the project's own design language by default (see step 4). Only ask if the user wants something else.
 - Public name / anything to hide (employer, white-label clients, internal names).
 - Results. If skipped, use NO numbers. Never invent metrics, research, quotes or stories.
+- **The designer's own contact details for the thank-you panel and footer:** name, portfolio URL, email, LinkedIn, Behance (and any others they want). Use exactly what this user gives. Leave out any row they don't provide, and add a portfolio QR only if they give a portfolio URL. Never reuse contact details from examples, earlier projects, other users or the skill's author. If the user is unreachable, leave the contact block out and say so in the final message.
 Follow answers exactly ("don't mention X" means nowhere, file names included).
 
 ## 2. Get real screens
@@ -37,7 +38,7 @@ Follow answers exactly ("don't mention X" means nowhere, file names included).
 - Pull text facts (title, meta description, WhatsApp/tel links) with the browser's JS so copy is accurate.
 
 ## 3. Story outline (interview order, ~15-20 panels)
-Cover (with live-site QR) -> Context/brief (goals + constraints) -> My role & process/timeline -> Users / the questions they bring -> IA or sitemap -> Flows or contact paths -> Wireframes (if any) -> Challenge panels (Problem / Why it mattered / What I considered / Solution, each with a screen + zoomed crop) -> Page walkthroughs with numbered pins -> Key decisions -> Visual direction / design system (real tokens from the project) -> Responsive -> Launch/outcome -> Reflection -> Thank you (live-site QR + portfolio QR).
+Cover (with live-site QR) -> Context/brief (goals + constraints) -> My role & process/timeline -> Users / the questions they bring -> IA or sitemap -> Flows or contact paths -> Wireframes (if any) -> Challenge panels (Problem / Why it mattered / What I considered / Solution, each with a screen + zoomed crop) -> Page walkthroughs with numbered pins -> Key decisions -> Visual direction / design system (real tokens from the project) -> Responsive -> Launch/outcome -> Reflection -> Thank you (the user's own contact details, live-site QR, and a portfolio QR if they gave a portfolio URL).
 Anything you wrote that the user didn't state (week split, learnings, visitor assumptions) is softened in the copy ("likely", "many") and flagged as a draft in the final message.
 
 ## 4. Theme from the project's design language
@@ -66,7 +67,7 @@ The case study should look like it belongs to the product, not to a generic temp
 `python scripts/export_panels.py deck.html Name --dpr 1 --no-package` for review; final: `--dpr 2 --cover cover.html --notes "Behance post details.txt"`. Cover page is 808x632 rendered at 2x (1616x1264). Never use Chromium's print-to-PDF (it resamples images badly).
 
 ## 8. Review every panel before delivering
-1. `python scripts/check_layout.py deck.html` and fix everything it lists (it exits 1 while problems remain). It doesn't see SVG connector lines or meaning, so also do step 2.
+1. `python scripts/check_layout.py deck.html` and fix everything it lists (it exits 1 while problems remain). It also fails if template placeholders are left (e.g. `YOUR NAME`, `you@email.com`, `WWW.SITE.COM`, `example.com`), so nobody's sample details reach the export. It doesn't see SVG connector lines or meaning, so also do step 2.
 2. `python scripts/contact_sheet.py out/ /tmp/sheet` and look at each sheet. Check for: text overlapping text or frames; frames cut off at the panel bottom (frame height = width x data-h / data-w + 30); empty panel bottoms (trim height); sitemap/tree connectors that miss box centres or run through boxes and unequal box heights (prefer grouped grids to long lines); pins misaligned with sections; mislabelled screens; logo colliding with images. Re-export after every fix.
 
 ## 9. Talk track

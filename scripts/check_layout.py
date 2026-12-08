@@ -5,6 +5,7 @@ Checks each <section class="s">:
   - blocks (absolutely positioned children of the section) that run past the panel's right or bottom edge
   - blocks that overlap each other (ignored: .tag, .pin, svg, and anything with data-overlap="ok")
   - text that overflows its own box (clipped or spilling)
+  - template placeholders still in the text (sample names, emails, URLs)
 Mark intentional overlaps (rotated cover frames, callouts sitting on a screen) with data-overlap="ok".
 Exit code 1 if problems are found.
 """
@@ -41,6 +42,11 @@ JS = r"""
     });
     const gap = sr.bottom - Math.max(...all.map(el => el.getBoundingClientRect().bottom), sr.top);
     if (gap > 180) out.push(`panel ${si+1}: ${Math.round(gap)}px empty at the bottom (trim height)`);
+  });
+  const PH = /YOUR NAME|YOUR-PORTFOLIO|you@email\.com|LINKEDIN\.COM\/IN\/YOU|BEHANCE\.NET\/YOU|WWW\.SITE\.COM|SITE\.COM|example\.com|PROJECT NAME|CHALLENGE HEADLINE|STATEMENT HEADLINE|PLACEHOLDER|FONT NAME|CHILD \d|PAGE [A-D]\b/;
+  document.querySelectorAll('section.s').forEach((s, si) => {
+    const m = (s.innerText || '').match(PH);
+    if (m) out.push(`panel ${si+1}: template placeholder left: "${m[0]}" (fill with this user's real details or delete the row)`);
   });
   return out;
 }
