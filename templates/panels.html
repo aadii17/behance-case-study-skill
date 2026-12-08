@@ -1,0 +1,99 @@
+<!--
+  Panel library. QR images: generate white codes with make_qr.py; on light themes the --qr-filter token inverts them automatically. Copy any <section> into your deck (it uses the deck template's classes and tokens).
+  Replace ALL CAPS placeholders. Check each panel with scripts/check_layout.py after editing.
+  Frame height rule: .bw height = width * data-h / data-w + 30 (bar). Keep the panel taller than its lowest block.
+-->
+
+<!-- CHALLENGE: problem / why / considered / solution + screen + zoomed crop -->
+<section class="s" style="height:1040px">
+  <span class="tag">07.1 — Challenge 01</span>
+  <div class="h" style="position:absolute;left:56px;top:104px;font-size:54px;max-width:820px">CHALLENGE HEADLINE, <em>ACCENT.</em></div>
+  <div style="position:absolute;left:56px;top:290px;width:444px;display:grid;gap:22px">
+    <div><span class="chip" style="color:var(--acc2)">Problem</span><p style="font-size:16.5px;line-height:1.55;margin-top:10px">WHAT WAS HARD FOR USERS.</p></div>
+    <div><div class="k">Why it mattered</div><p style="font-size:15.5px;line-height:1.55;color:var(--mu);margin-top:8px">IMPACT ON THE USER OR BUSINESS.</p></div>
+    <div><div class="k">What I had to consider</div><p style="font-size:15.5px;line-height:1.55;color:var(--mu);margin-top:8px">CONSTRAINTS AND TRADE-OFFS.</p></div>
+    <div class="card" style="padding:20px 22px"><span class="chip a">Solution</span><p style="font-size:16.5px;line-height:1.55;margin-top:10px">WHAT I DESIGNED AND WHY IT WORKS.</p></div>
+  </div>
+  <div class="bw" style="left:520px;top:290px;width:824px"><div class="bar"><i></i><i></i><i></i><span>URL</span></div><div class="crop" data-src="c/SCREEN.png" data-w="1440" data-y="0" data-h="900"></div></div>
+  <div class="bw" data-overlap="ok" style="left:650px;top:770px;width:720px"><div class="crop" data-src="c/SCREEN.png" data-w="1440" data-y="400" data-h="200"></div></div>
+  <span class="pin" style="left:636px;top:756px">1</span>
+</section>
+
+<!-- SITEMAP: top level + grouped grid for repeated templates (no long connector lines) -->
+<section class="s" style="height:800px">
+  <span class="tag">04 — Sitemap</span>
+  <div class="h" style="position:absolute;left:56px;top:110px;font-size:56px;max-width:720px">SMALL SITE, <em>CLEAR PATHS.</em></div>
+  <svg style="position:absolute;left:0;top:0" width="1400" height="930"><g stroke="var(--ln)" stroke-width="1.5" fill="none" style="stroke:rgba(128,128,128,.5)">
+    <path d="M700 366 V400 M196 400 H1204 M196 400 V434 M532 400 V434 M868 400 V434 M1204 400 V434 M532 500 V560"/></g></svg>
+  <div class="card" style="position:absolute;left:600px;top:300px;width:200px;height:66px;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);box-shadow:none"><b>HOME</b></div>
+  <div class="card" style="position:absolute;left:96px;top:434px;width:200px;height:66px;display:grid;place-items:center"><b>PAGE A</b></div>
+  <div class="card" style="position:absolute;left:432px;top:434px;width:200px;height:66px;display:grid;place-items:center"><b>PAGE B</b></div>
+  <div class="card" style="position:absolute;left:768px;top:434px;width:200px;height:66px;display:grid;place-items:center"><b>PAGE C</b></div>
+  <div class="card" style="position:absolute;left:1104px;top:434px;width:200px;height:66px;display:grid;place-items:center"><b>PAGE D</b></div>
+  <div style="position:absolute;left:96px;top:560px;width:872px;padding:22px;border-radius:20px;border:1.5px dashed var(--ln)">
+    <div class="k" style="margin-bottom:16px">/PATH/… · N PAGES, ONE TEMPLATE</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div class="card" style="height:48px;display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:14px">CHILD 1</div>
+      <div class="card" style="height:48px;display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:14px">CHILD 2</div>
+      <div class="card" style="height:48px;display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:14px">CHILD 3</div>
+    </div>
+  </div>
+  <div class="card" style="position:absolute;left:1004px;top:560px;width:300px;padding:24px"><div class="k">On every page</div><p style="margin-top:14px;color:var(--mu);line-height:1.6">PERSISTENT ELEMENTS.</p></div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="s" style="height:980px">
+  <span class="tag">06 — Before &amp; after</span>
+  <div class="h" style="position:absolute;left:56px;top:110px;font-size:56px;max-width:760px">WHAT CHANGED, <em>AT A GLANCE.</em></div>
+  <div style="position:absolute;left:56px;top:300px"><span class="chip">Before</span></div>
+  <div style="position:absolute;left:716px;top:300px"><span class="chip a">After</span></div>
+  <div class="bw" style="left:56px;top:350px;width:628px;filter:saturate(.4)"><div class="bar"><i></i><i></i><i></i><span>Before</span></div><div class="crop" data-src="c/BEFORE.png" data-w="1440" data-y="0" data-h="900"></div></div>
+  <div class="bw" style="left:716px;top:350px;width:628px"><div class="bar"><i></i><i></i><i></i><span>After</span></div><div class="crop" data-src="c/AFTER.png" data-w="1440" data-y="0" data-h="900"></div></div>
+  <div style="position:absolute;left:56px;right:56px;top:790px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card" style="padding:22px"><b>CHANGE 1</b><p style="color:var(--mu);margin-top:6px;font-size:14.5px">WHY.</p></div>
+    <div class="card" style="padding:22px"><b>CHANGE 2</b><p style="color:var(--mu);margin-top:6px;font-size:14.5px">WHY.</p></div>
+    <div class="card" style="padding:22px"><b>CHANGE 3</b><p style="color:var(--mu);margin-top:6px;font-size:14.5px">WHY.</p></div>
+  </div>
+</section>
+
+<!-- WALKTHROUGH: long page with numbered pins + notes -->
+<section class="s" style="height:1300px">
+  <span class="tag">07 — Page walkthrough</span>
+  <div class="h" style="position:absolute;left:56px;top:110px;font-size:56px;max-width:560px">A PAGE THAT <em>READS TOP TO BOTTOM.</em></div>
+  <div class="bw" style="left:640px;top:110px;width:704px"><div class="bar"><i></i><i></i><i></i><span>URL</span></div><div class="crop" data-src="c/PAGE.png" data-w="1440" data-y="0" data-h="2200"></div></div>
+  <div style="position:absolute;left:56px;top:330px;width:520px;display:grid;gap:30px">
+    <div style="display:grid;grid-template-columns:44px 1fr"><span class="pin" style="position:relative">1</span><div><b style="font-size:19px">SECTION</b><p style="color:var(--mu);margin-top:6px;font-size:15px;line-height:1.55">WHAT IT DOES FOR THE VISITOR.</p></div></div>
+    <div style="display:grid;grid-template-columns:44px 1fr"><span class="pin" style="position:relative">2</span><div><b style="font-size:19px">SECTION</b><p style="color:var(--mu);margin-top:6px;font-size:15px;line-height:1.55">WHAT IT DOES FOR THE VISITOR.</p></div></div>
+  </div>
+  <!-- pins on the screen: top = 140 + source_y * (704/1440) -->
+  <span class="pin" style="left:626px;top:300px">1</span><span class="pin" style="left:626px;top:640px">2</span>
+</section>
+
+<!-- DESIGN SYSTEM: real tokens from the project -->
+<section class="s" style="height:860px">
+  <span class="tag">08 — Design language</span>
+  <div class="h" style="position:absolute;left:56px;top:110px;font-size:56px;max-width:700px">THE PROJECT'S <em>OWN LANGUAGE.</em></div>
+  <div style="position:absolute;left:56px;top:300px;width:620px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+    <div><div style="height:150px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)"></div><b style="display:block;margin-top:10px;font-size:14px">Background</b><span style="font-size:12px;color:var(--dim)">HEX</span></div>
+    <div><div style="height:150px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)"></div><b style="display:block;margin-top:10px;font-size:14px">Surface</b><span style="font-size:12px;color:var(--dim)">HEX</span></div>
+    <div><div style="height:150px;border-radius:14px;background:var(--acc)"></div><b style="display:block;margin-top:10px;font-size:14px">Accent</b><span style="font-size:12px;color:var(--dim)">HEX</span></div>
+    <div><div style="height:150px;border-radius:14px;background:var(--ink)"></div><b style="display:block;margin-top:10px;font-size:14px">Text</b><span style="font-size:12px;color:var(--dim)">HEX</span></div>
+    <div><div style="height:150px;border-radius:14px;background:var(--mu)"></div><b style="display:block;margin-top:10px;font-size:14px">Muted</b><span style="font-size:12px;color:var(--dim)">HEX</span></div>
+  </div>
+  <div class="card" style="position:absolute;left:56px;top:540px;width:620px;padding:30px"><div style="font-size:96px;font-weight:600;letter-spacing:-.04em;line-height:1">Aa</div><div style="margin-top:12px;font-weight:600">FONT NAME</div><div style="color:var(--dim);font-size:13px">ROLES AND SIZES FROM THE PROJECT</div></div>
+  <div style="position:absolute;left:720px;top:300px;width:624px;display:grid;gap:14px">
+    <div class="card" style="padding:24px"><b>PRINCIPLE</b><p style="color:var(--mu);margin-top:6px;font-size:14.5px">HOW IT SHOWS UP IN THE UI.</p></div>
+    <div class="card" style="padding:24px"><b>PRINCIPLE</b><p style="color:var(--mu);margin-top:6px;font-size:14.5px">HOW IT SHOWS UP IN THE UI.</p></div>
+  </div>
+</section>
+
+<!-- THANK YOU with live-site + portfolio QR -->
+<section class="s" style="height:788px">
+  <div class="h" style="position:absolute;left:0;right:0;top:180px;text-align:center;font-size:150px">Thank <em>you.</em></div>
+  <p class="lead" style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:22px">See it live at <b style="color:var(--ink)">WWW.SITE.COM</b></p>
+  <div style="position:absolute;left:56px;bottom:60px;display:grid;gap:10px;font-size:16px"><div><span class="k" style="display:inline-block;width:110px">Portfolio</span>PORTFOLIO</div><div><span class="k" style="display:inline-block;width:110px">Email</span>EMAIL</div></div>
+  <div style="position:absolute;right:56px;bottom:60px;display:flex;gap:16px">
+    <div class="qr"><img src="qr_site.png"><div><div class="k">Scan to check</div><div style="font-size:18px;font-weight:600;margin-top:6px">WWW.SITE.COM</div></div></div>
+    <div class="qr"><img src="qr_portfolio.png"><div><div class="k">Scan to visit</div><div style="font-size:18px;font-weight:600;margin-top:6px">PORTFOLIO</div></div></div>
+  </div>
+</section>
